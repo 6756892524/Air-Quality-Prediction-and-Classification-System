@@ -85,12 +85,5 @@ Then open the provided local URL in your browser.
 
 ---
 
-## 🌍 Future Improvements
-
-* Integrate real-time AQI API data
-* Deploy on cloud platforms (Render / AWS / Hugging Face)
-* Add location-based AQI prediction
-* Improve UI with dashboards
-
 
 
