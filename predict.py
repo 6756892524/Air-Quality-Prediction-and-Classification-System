@@ -98,7 +98,9 @@ class PredictionPipeline:
             
             # Scale features
             if self.scaler:
-                X_scaled = self.scaler.transform(X)
+                # Create DataFrame with proper column names to match scaler training
+                X_df = pd.DataFrame(X, columns=self.features)
+                X_scaled = self.scaler.transform(X_df)
             else:
                 logger.warning("Scaler not available, using unscaled data")
                 X_scaled = X

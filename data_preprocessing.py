@@ -25,7 +25,7 @@ class DataPreprocessor:
     def load_dataset(self):
         """Load dataset with error handling"""
         try:
-            self.df = pd.read_csv(self.dataset_path)
+            self.df = pd.read_csv(self.dataset_path) #loading of the dataset
             logger.info(f"Dataset loaded successfully. Shape: {self.df.shape}")
             return self.df
         except FileNotFoundError:
@@ -121,7 +121,7 @@ class DataPreprocessor:
             self.df['Category'] = self.df['AQI'].apply(categorize_aqi)
             logger.info("Category column created")
     
-    def drop_unnecessary_columns(self):
+    def drop_unnecessary_columns(self):  #isme already faltu ke colums hata chuke hai >>
         """Drop unnecessary columns"""
         cols_to_drop = ['Date', 'Month', 'Year', 'Holidays_Count', 'Days']
         existing_cols = [col for col in cols_to_drop if col in self.df.columns]

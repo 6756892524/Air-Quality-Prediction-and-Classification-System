@@ -165,6 +165,31 @@ The dashboard will open at `http://localhost:8501`
 
 ---
 
+## ☁️ Deployment
+
+### Streamlit Cloud (Recommended - Free)
+
+1. Push your code to GitHub
+2. Visit https://streamlit.io/cloud
+3. Connect your GitHub account
+4. Click "New app" and select your repository
+5. Deploy with one click!
+
+**Live App:** https://yourusername-air-quality.streamlit.app
+
+### Other Deployment Options
+
+See [DEPLOYMENT_GUIDE.md](DEPLOYMENT_GUIDE.md) for detailed instructions on:
+- **Render** (Free tier available)
+- **Heroku** (Paid)
+- **AWS** (Scalable)
+- **Docker** (Containerized)
+- **Local Server** (Self-hosted)
+
+**Recommended for beginners:** Streamlit Cloud (simplest, free)
+
+---
+
 ## 🤖 Machine Learning Models
 
 ### Regression Models (AQI Prediction)

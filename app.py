@@ -11,13 +11,47 @@ from datetime import datetime
 import time
 
 # Import custom modules
-from api_fetch import AirQualityAPIfetcher
 from predict import PredictionPipeline
 from precautions import AQICategory, HealthPrecautionsEngine, QuickHealthTips, PollutantHealthEffects
 
-# ============================================================
-# PAGE CONFIGURATION - WIDE LAYOUT, NO SIDEBAR
-# ============================================================
+
+#BUILT-IN SAMPLE DATA (No External API Required)
+
+
+def get_sample_data_delhi():
+    """Get sample data for moderate pollution scenario"""
+    return {
+        'PM2.5': 150.5,
+        'PM10': 200.3,
+        'NO2': 85.2,
+        'SO2': 15.4,
+        'CO': 1.8,
+        'Ozone': 45.6
+    }
+
+def get_sample_data_good():
+    """Get sample good air quality data"""
+    return {
+        'PM2.5': 15.5,
+        'PM10': 25.3,
+        'NO2': 25.2,
+        'SO2': 5.4,
+        'CO': 0.5,
+        'Ozone': 25.6
+    }
+
+def get_sample_data_severe():
+    """Get sample severe air quality data"""
+    return {
+        'PM2.5': 450.5,
+        'PM10': 500.3,
+        'NO2': 200.2,
+        'SO2': 80.4,
+        'CO': 5.8,
+        'Ozone': 150.6
+    }
+
+# app ka title, icon , layout set karega..
 
 st.set_page_config(
     page_title="Air Quality Monitoring",
@@ -33,10 +67,7 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# ============================================================
-# MODERN PROFESSIONAL CSS & STYLING
-# ============================================================
-
+#tect+html+css show krne ke liye... ui design bnayega ye sb
 st.markdown("""
 <style>
     /* ===== GLOBAL STYLES ===== */
@@ -497,8 +528,6 @@ def main():
         st.session_state.input_data = None
     if "prediction_pipeline" not in st.session_state:
         st.session_state.prediction_pipeline = PredictionPipeline()
-    if "api_fetcher" not in st.session_state:
-        st.session_state.api_fetcher = AirQualityAPIfetcher()
     
     # ===== HEADER =====
     st.markdown("""
@@ -522,7 +551,7 @@ def main():
         </p>
     """, unsafe_allow_html=True)
     
-    input_method = st.radio(
+    input_method = st.radio(  #user se option choose krwana... like manual input lena...
         "Select Input Method:",
         ["📝 Manual Input", "📋 Sample Data"],
         horizontal=True,
@@ -543,10 +572,10 @@ def main():
             Click the button below to analyze your air quality data and get personalized health recommendations
         </p>
     """, unsafe_allow_html=True)
-    
+    #slider=numeric input lena (range me );
     col1, col2, col3 = st.columns([1, 2, 1])
-    with col2:
-        if st.button("🚀 PREDICT AIR QUALITY", key="predict", use_container_width=True):
+    with col2: #action trigger krna...
+        if st.button("🚀 PREDICT AIR QUALITY", key="predict", use_container_width=True, width='stretch'):
             if input_data and all(v is not None for v in input_data.values()):
                 with st.spinner("🔄 Analyzing air quality data..."):
                     time.sleep(0.5)
@@ -560,7 +589,7 @@ def main():
             else:
                 st.error("❌ Please provide all pollutant values before predicting")
     
-    # ===== DISPLAY RESULTS =====
+    # data temporairly store krna ho toh use this one fxn
     if st.session_state.prediction_result:
         display_results(st.session_state.prediction_result, st.session_state.input_data)
 
@@ -582,7 +611,7 @@ def get_manual_input():
     keys = ["PM2.5", "PM10", "NO2", "SO2", "CO", "Ozone"]
     
     input_data = {}
-    cols = st.columns(2)
+    cols = st.columns(2)  #layout design and screen ko devide krna...
     
     for i, (pollutant, unit, default, key) in enumerate(zip(pollutants, units, defaults, keys)):
         with cols[i % 2]:
@@ -623,7 +652,7 @@ def get_manual_input():
 
 
 def get_sample_data():
-    """Sample data selection with better UI"""
+    """Sample data selection with beautiful UI"""
     st.markdown("""
         <div class="metric-card">
             <h3 style="margin-top: 0; color: #0D47A1 !important;">🎯 Choose a Sample Scenario</h3>
@@ -634,34 +663,33 @@ def get_sample_data():
     """, unsafe_allow_html=True)
     
     col1, col2, col3 = st.columns(3, gap="large")
-    fetcher = AirQualityAPIfetcher()
     
     with col1:
-        if st.button("❄️  GOOD AIR", use_container_width=True, key="btn_good"):
+        if st.button("❄️  GOOD AIR", use_container_width=True, width='stretch', key="btn_good"):
             st.session_state.sample_choice = "good"
     with col2:
-        if st.button("😐  MODERATE AIR", use_container_width=True, key="btn_moderate"):
+        if st.button("😐  MODERATE AIR", use_container_width=True, width='stretch', key="btn_moderate"):
             st.session_state.sample_choice = "moderate"
     with col3:
-        if st.button("🔥  SEVERE AIR", use_container_width=True, key="btn_severe"):
+        if st.button("🔥  SEVERE AIR", use_container_width=True, width='stretch', key="btn_severe"):
             st.session_state.sample_choice = "severe"
     
     choice = st.session_state.get("sample_choice", "moderate")
     
     if choice == "good":
-        data = fetcher.get_sample_data_good()
+        data = get_sample_data_good()
         scenario_name = "Good Air Quality"
         emoji = "❄️"
         color = "#00AA44"
         description = "Perfect conditions for outdoor activities"
     elif choice == "severe":
-        data = fetcher.get_sample_data_severe()
+        data = get_sample_data_severe()
         scenario_name = "Severe Pollution"
         emoji = "🔥"
         color = "#FF0000"
         description = "Hazardous conditions - avoid outdoor activities"
     else:
-        data = fetcher.get_sample_data_delhi()
+        data = get_sample_data_delhi()
         scenario_name = "Moderate Pollution"
         emoji = "😐"
         color = "#FFAA00"
@@ -896,7 +924,7 @@ def display_results(result, input_data):
             showlegend=False
         )
         
-        st.plotly_chart(fig, use_container_width=True, config={"displayModeBar": False})
+        st.plotly_chart(fig, use_container_width=True, width='stretch', config={"displayModeBar": False})
     
     with col2:
         st.markdown("<h3>📋 Health Effects</h3>", unsafe_allow_html=True)
@@ -953,7 +981,7 @@ def display_results(result, input_data):
         "💡 Recommendation": ["All activities safe", "Sensitive groups limit", "Limit strenuous", "Wear mask, stay inside", "Stay indoors", "Emergency - Stay indoors"]
     })
     
-    st.dataframe(reference_data, use_container_width=True, hide_index=True)
+    st.dataframe(reference_data, use_container_width=True, width='stretch', hide_index=True)
     
     st.markdown("---")
     
@@ -975,3 +1003,6 @@ def display_results(result, input_data):
 
 if __name__ == "__main__":
     main()
+#rerun()= App ko refresh karna after action nad st.plotly_chart() Application:Graphs / charts show karna
+#dataframe=table format me data show hona (aqi refer table)
+#error = error msg show krnaa 
