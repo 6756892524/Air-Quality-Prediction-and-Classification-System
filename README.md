@@ -1,5 +1,5 @@
-# Air Quality Prediction and Classification System
 
+<<<<<<< HEAD
 ## 🌍 Project Overview
 
 A production-level AI-powered **Air Quality Prediction and Classification System** using Python, Machine Learning, and Streamlit. This system predicts AQI values and classifies air quality categories in real-time with health guidance.
@@ -473,3 +473,5 @@ For issues or questions:
 **Last Updated:** April 2026  
 **Version:** 1.0.0  
 **Status:** Production Ready ✅
+=======
+>>>>>>> 33f5d026269bb58f08081b6da1442ac2bf66ef5b
